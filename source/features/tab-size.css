@@ -6,7 +6,7 @@ This feature reduces it to 4 characters, while allowing GitHub’s own tab size 
 
 There’s also one place where GitHub incorrectly uses the "user configuration" attribute to set it to 8, so we’re explicitly overriding that. #4833
 
---tab-size is used to allow the user to override it and to be picked up by `show-whitespace`
+Users can override --tab-size in their custom CSS.
 */
 
 :root,

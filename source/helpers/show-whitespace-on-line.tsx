@@ -30,14 +30,16 @@ export default function showWhiteSpacesOnLine(line: Element, shouldAvoidSurround
 			}
 
 			const endingIndex = index;
-			// Find the same character so they can be wrapped together, but stop at `startingCharacterIndex`
-			while (index !== startingCharacterIndex && text[index - 1] === thisCharacter) {
-				index--;
-			}
+			// Group spaces, but give each tab its own arrow because tab widths vary. #9386
+			if (thisCharacter === ' ') {
+				while (index !== startingCharacterIndex && text[index - 1] === ' ') {
+					index--;
+				}
 
-			// Skip non-boundary single spaces
-			if (!isLeading && !isTrailing && index === endingIndex && thisCharacter === ' ') {
-				continue;
+				// Skip non-boundary single spaces
+				if (!isLeading && !isTrailing && index === endingIndex) {
+					continue;
+				}
 			}
 
 			if (endingIndex < text.length - 1) {

@@ -50,6 +50,14 @@ function assertHighlighted(actual: string, expected: string): void {
 	assert.equal(process(highlight(actual)), expected);
 }
 
+test('each tab after code has its own marker', () => {
+	const line = document.createElement('div');
+	line.textContent = '.open\t\t=';
+	showWhiteSpacesOnLine(line);
+	const tabs = $$optional('[data-rgh-whitespace="tab"]', line);
+	assert.deepEqual(Array.from(tabs, tab => tab.textContent), ['\t', '\t']);
+});
+
 test('showWhiteSpacesOnLine raw', () => {
 	assertProcess(
 		'',
